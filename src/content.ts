@@ -38,7 +38,7 @@ export const hero = {
       label: "Building",
       icon: "tool" as const,
       entries: [
-        { title: "AI quote assistant for Kanmani Occasions", detail: "Freelance" },
+        { title: "Estimate tool for Kanmani Occasions", detail: "Freelance" },
         { title: "network-ai", detail: "Outreach assistant for job seekers" },
         { title: "anyRAG", detail: "Scope-enforced RAG for any set of documents" },
       ],
@@ -117,8 +117,14 @@ export const projects: Project[] = [
     status: "in-progress",
     summary:
       "I started network-ai because I was tired of explaining my background, goals, and approach to a new chat every time I needed help with outreach. It combines Exa people search with user-selected context to draft messages, then uses code-based validators to reject unsupported details and retry the draft.",
-    stack: ["Python", "Exa", "FastAPI", "React (next)"],
-    links: [],
+    stack: ["Python", "Exa", "FastAPI", "SQLite", "Streamlit", "React (next)"],
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/rithrandome/network-ai",
+        external: true,
+      },
+    ],
     visual: {
       kind: "flow",
       rows: [
@@ -167,9 +173,9 @@ export const projects: Project[] = [
     year: "2026",
     tag: "RAG · Evaluation",
     summary:
-      "I built a documentation assistant that retrieves relevant material from the LangChain docs and uses query rewriting to improve the questions it searches with. Across a 50-question golden set, six RAGAS/LangSmith evaluators reported 94% faithfulness and 89% answer relevance. Request-level tracing also lets me inspect individual runs.",
-    stack: ["Python", "Ollama", "Pinecone", "RAGAS", "LangSmith", "Streamlit"],
-    metric: { value: "94%", label: "faithfulness" },
+      "I built a documentation assistant that answers questions about LangChain from its official docs and cites its sources. It uses hybrid search, combining meaning-based vector search (Pinecone) with keyword search (BM25). A cross-encoder reranker then rereads the top results against the question to keep the best ones. Claude writes the answer from those results and declines anything the docs don't cover. In a RAGAS evaluation on 50 test questions, it scored 96% faithfulness (answers stay true to the sources) and 92% answer relevance, and it declined every off-topic question.",
+    stack: ["Python", "Pinecone", "BM25", "Cross-encoder reranker", "Claude", "RAGAS", "LangSmith", "Streamlit"],
+    metric: { value: "96%", label: "faithfulness" },
     links: [
       {
         label: "GitHub",
@@ -179,12 +185,14 @@ export const projects: Project[] = [
     ],
     visual: {
       kind: "metrics",
-      caption: "RAGAS + LangSmith · 50-question golden set",
+      caption: "RAGAS + LangSmith · 50 test questions",
       bars: [
-        { label: "faithfulness", value: 94 },
-        { label: "answer relevance", value: 89 },
+        { label: "faithfulness", value: 96 },
+        { label: "answer relevance", value: 92 },
+        { label: "context precision", value: 84 },
+        { label: "context recall", value: 78 },
       ],
-      footnote: "+ 4 more evaluators · request-level tracing",
+      footnote: "every off-topic question declined · right source in the top 6 for 24 of 27",
     },
   },
   {
@@ -238,8 +246,8 @@ export const experience: Job[] = [
     role: "Freelance AI Developer",
     company: "Kanmani Occasions",
     summary:
-      "Building an AI service-discovery and quote assistant for an events business. Its prices come from a tested, deterministic quote engine that the AI calls but never calculates itself.",
-    stack: ["Python", "Pydantic", "pytest", "FastAPI (next)"],
+      "Building a guided estimate tool for an events business. Clients describe their event step by step and see a live price range. Every price comes from a pricing engine on the server, driven by one config file and covered by automated tests. The next step is AI that turns a client's free-text description into form fields (structured output), with the page still working if the AI is off.",
+    stack: ["Python", "FastAPI", "Pydantic", "React", "TypeScript", "pytest", "Playwright"],
   },
   {
     dates: "Aug 2023 — Oct 2024",
@@ -281,9 +289,18 @@ export const skills = [
   { group: "Languages", items: ["Python", "TypeScript", "JavaScript", "SQL"] },
   {
     group: "AI & Data",
-    items: ["Bedrock Agents", "LangChain", "LangGraph", "RAG", "RAGAS", "LangSmith", "Pinecone"],
+    items: [
+      "Bedrock Agents",
+      "LangChain",
+      "LangGraph",
+      "RAG",
+      "Hybrid search",
+      "RAGAS",
+      "LangSmith",
+      "Pinecone",
+    ],
   },
-  { group: "Full-Stack", items: ["React", "Next.js", "Node.js", "FastAPI", "Streamlit"] },
+  { group: "Full-Stack", items: ["React", "Next.js", "Node.js", "FastAPI", "Streamlit", "Playwright"] },
   { group: "Cloud & DevOps", items: ["Lambda", "S3", "AWS Config", "Terraform", "Git"] },
 ];
 
