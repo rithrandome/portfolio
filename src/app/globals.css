@@ -16,8 +16,13 @@
   --muted: #6f6455; /* taupe */
   --accent: #7a5230; /* tobacco */
   --accent-ink: #faf6ef;
-  --dot: rgb(42 36 29 / 0.1);
-  --dot-faint: rgb(42 36 29 / 0.045);
+  /* split into numbers so the canvas in live-dots.tsx can read them directly;
+     a browser hands back a composed colour as a hex string, which is unparseable */
+  --dot-rgb: 42 36 29;
+  --dot-alpha: 0.1;
+  --dot-alpha-faint: 0.045;
+  --dot: rgb(var(--dot-rgb) / var(--dot-alpha));
+  --dot-faint: rgb(var(--dot-rgb) / var(--dot-alpha-faint));
   --band: rgb(250 246 239 / 0.72); /* translucent cream, so the page dots show through */
   color-scheme: light;
 }
@@ -31,8 +36,11 @@
   --muted: #a39886;
   --accent: #c9a27a; /* camel */
   --accent-ink: #1f1610;
-  --dot: rgb(236 228 214 / 0.08);
-  --dot-faint: rgb(236 228 214 / 0.035);
+  --dot-rgb: 236 228 214;
+  --dot-alpha: 0.08;
+  --dot-alpha-faint: 0.035;
+  --dot: rgb(var(--dot-rgb) / var(--dot-alpha));
+  --dot-faint: rgb(var(--dot-rgb) / var(--dot-alpha-faint));
   --band: rgb(31 27 23 / 0.78);
   color-scheme: dark;
 }
@@ -97,4 +105,11 @@ html {
   ::view-transition-new(root) {
     animation: none;
   }
+}
+
+/* Unlayered on purpose, so it beats the utilities above: once <LiveDots/> mounts it
+   sets data-live-dots on <html>, and the canvas draws the grid instead. */
+:root[data-live-dots] .bg-dots,
+:root[data-live-dots] .bg-dots-faint {
+  background-image: none;
 }

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Footer } from "@/components/footer";
+import { LiveDots } from "@/components/live-dots";
 import { MotionProvider } from "@/components/motion-provider";
 import { Nav } from "@/components/nav";
 import { site } from "@/content";
@@ -47,8 +48,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <MotionProvider>
+          {/* the canvas is fixed behind the page, so everything after it is lifted above */}
+          <LiveDots />
           <Nav />
-          <main className="bg-dots-faint flex-1">{children}</main>
+          <main className="bg-dots-faint relative z-10 flex-1">{children}</main>
           <Footer />
         </MotionProvider>
       </body>
