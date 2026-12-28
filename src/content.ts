@@ -38,7 +38,7 @@ export const hero = {
       label: "Building",
       icon: "tool" as const,
       entries: [
-        { title: "Estimate tool for Kanmani Occasions", detail: "Freelance" },
+        { title: "AI estimate tool for Kanmani Occasions", detail: "Freelance" },
         { title: "network-ai", detail: "Outreach assistant for job seekers" },
         { title: "anyRAG", detail: "Scope-enforced RAG for any set of documents" },
       ],
@@ -246,7 +246,12 @@ export const experience: Job[] = [
     role: "Freelance AI Developer",
     company: "Kanmani Occasions",
     summary:
-      "Building a guided estimate tool for an events business. Clients describe their event step by step and see a live price range. Every price comes from a pricing engine on the server, driven by one config file and covered by automated tests. The next step is AI that turns a client's free-text description into form fields (structured output), with the page still working if the AI is off.",
+      "Building an AI-assisted estimate platform for an events business, where clients describe their event and receive a live, itemized price range from a FastAPI pricing service and a React and TypeScript planner.",
+    points: [
+      "Engineered a deterministic pricing engine in Python driven by a validated YAML config of the founders' pricing rules, grounding every quote in code rather than model output.",
+      "Built a typed estimate API with OpenAPI-generated TypeScript types that fail CI on any contract drift, backed by 170 backend and 140 frontend automated tests.",
+      "Delivered a guided planner with a live estimate panel and saved progress, deployed on Render and Cloudflare Pages with Playwright browser tests guarding the interface.",
+    ],
     stack: ["Python", "FastAPI", "Pydantic", "React", "TypeScript", "pytest", "Playwright"],
   },
   {
